@@ -1,0 +1,18 @@
+{
+  "name": "@jinp0830/cursor-agent",
+  "version": "0.1.0",
+  "description": "把 Cursor CLI（cursor-agent）作为 OhMyGame 的代码 agent 使用：通过 ACP 与 OhMyGame 对话，可在模型列表里选择 Cursor 模型。",
+  "keywords": [
+    "ohmygame-plugin"
+  ],
+  "files": [
+    ".ohmygame-plugin"
+  ],
+  "scripts": {
+    "check": "ohmygame-plugin check",
+    "pack": "ohmygame-plugin pack"
+  },
+  "devDependencies": {
+    "@ohmygame/plugin-cli": "^2.38.0"
+  }
+}
