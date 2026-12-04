@@ -1,0 +1,44 @@
+{
+  "id": "jinp0830/cursor-agent",
+  "version": "0.1.0",
+  "engines": {
+    "ohmygame-api": "^2.38.0"
+  },
+  "displayName": "Cursor Agent",
+  "description": "把 Cursor CLI（cursor-agent）作为 OhMyGame 的代码 agent 使用：通过 ACP 与 OhMyGame 对话，可在模型列表里选择 Cursor 模型。",
+  "longDescription": "本插件向 OhMyGame 注册一个名为 Cursor 的代码 agent，运行时启动本机的 cursor-agent acp（Cursor CLI 的 Agent Client Protocol 服务），因此和内置的 Claude Code、Codex 一样，可以在对话里直接让 Cursor 读写项目文件、运行命令。\n\n需要先安装 Cursor CLI 并登录：Windows PowerShell 运行 irm 'cursor.com/install?win32=true' | iex，macOS/Linux/WSL 运行 curl cursor.com/install -fsS | bash；然后执行 cursor-agent login 完成登录。OhMyGame 的状态栏会显示该 agent 的登录状态，登录命令为 cursor-agent login。",
+  "examples": [
+    "用 Cursor 帮我实现这个小游戏的关卡逻辑",
+    "让 Cursor 先给出一个实现方案，再动手改代码",
+    "用 Cursor 审查一下当前项目的代码并修掉问题"
+  ],
+  "categories": [
+    "agent"
+  ],
+  "keywords": [
+    "cursor",
+    "agent",
+    "acp",
+    "cli"
+  ],
+  "activation": "project",
+  "capabilities": {
+    "processes": [
+      "cursor-agent"
+    ]
+  },
+  "contributes": {
+    "agents": [
+      {
+        "id": "cursor",
+        "title": "Cursor",
+        "command": "cursor-agent",
+        "args": [
+          "acp"
+        ],
+        "installUrl": "https://cursor.com/docs/cli/installation",
+        "loginCommand": "cursor-agent login"
+      }
+    ]
+  }
+}
