@@ -1,0 +1,50 @@
+{
+  "name": "cursor-agent",
+  "displayName": {
+    "en": "Cursor Agent",
+    "zh-CN": "Cursor Agent"
+  },
+  "version": "0.2.0",
+  "description": {
+    "en": "Use Cursor CLI (cursor-agent) as a coding agent in OhMyGame chats over ACP, with access to Cursor models.",
+    "zh-CN": "把 Cursor CLI（cursor-agent）作为 OhMyGame 的编程智能体使用：通过 ACP 与 OhMyGame 对话，可在模型列表里选择 Cursor 模型。"
+  },
+  "about": {
+    "en": "Registers Cursor as a coding agent in OhMyGame by running your local cursor-agent acp (Cursor CLI's Agent Client Protocol server over stdio). Like built-in Claude Code and Codex, Cursor can read and edit project files and run commands directly in chats.\n\nInstall Cursor CLI and sign in first: on macOS, Linux, or WSL run `curl https://cursor.com/install -fsS | bash`, or on Windows PowerShell run `irm 'https://cursor.com/install?win32=true' | iex`; then run `cursor-agent login`. Credentials stay locally in Cursor CLI.",
+    "zh-CN": "本插件向 OhMyGame 注册一个名为 Cursor 的编程智能体，运行时启动本机的 cursor-agent acp（Cursor CLI 的 Agent Client Protocol 服务），与内置的 Claude Code、Codex 一样，可以在对话里直接让 Cursor 读写项目文件、运行命令。\n\n需要先安装 Cursor CLI 并登录：macOS / Linux / WSL 运行 `curl https://cursor.com/install -fsS | bash`，Windows PowerShell 运行 `irm 'https://cursor.com/install?win32=true' | iex`；然后执行 `cursor-agent login` 完成登录。凭据由 Cursor CLI 保存在本机。"
+  },
+  "homepage": "https://cursor.com/docs/cli/installation",
+  "categories": [
+    "agent"
+  ],
+  "try": [
+    {
+      "en": "Use Cursor to implement the level logic for this game.",
+      "zh-CN": "用 Cursor 帮我实现这个小游戏的关卡逻辑"
+    },
+    {
+      "en": "Have Cursor propose an implementation plan first, then edit the code.",
+      "zh-CN": "让 Cursor 先给出一个实现方案，再动手改代码"
+    },
+    {
+      "en": "Review this project's code with Cursor and fix any issues.",
+      "zh-CN": "用 Cursor 审查一下当前项目的代码并修掉问题"
+    }
+  ],
+  "agents": [
+    {
+      "id": "cursor",
+      "title": "Cursor",
+      "driver": "acp",
+      "command": "cursor-agent",
+      "args": [
+        "acp"
+      ],
+      "install": {
+        "command": "curl https://cursor.com/install -fsS | bash",
+        "url": "https://cursor.com/docs/cli/installation",
+        "signIn": "cursor-agent login"
+      }
+    }
+  ]
+}
